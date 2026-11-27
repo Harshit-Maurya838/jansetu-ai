@@ -1,4 +1,4 @@
-import { store } from '../jest/keychainMock';
+import { store } from '../jest/secureStoreMock';
 import { checkPin, hasPin, loadSession, saveSession, setPin } from '../src/services/auth/secureStore';
 import type { SessionUser } from '../src/store/authStore';
 

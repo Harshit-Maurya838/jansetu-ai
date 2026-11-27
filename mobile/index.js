@@ -1,10 +1,6 @@
-/**
- * @format
- */
-
 import 'react-native-get-random-values'; // must run before any uuid generation
-import { AppRegistry } from 'react-native';
+import { registerRootComponent } from 'expo';
 import App from './App';
-import { name as appName } from './app.json';
 
-AppRegistry.registerComponent(appName, () => App);
+// Registers as "main", the name Expo Go and the native projects load.
+registerRootComponent(App);

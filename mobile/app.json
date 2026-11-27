@@ -1,4 +1,7 @@
 {
-  "name": "JanSetu",
-  "displayName": "JanSetu"
+  "expo": {
+    "name": "JanSetu",
+    "slug": "jansetu",
+    "plugins": ["expo-secure-store"]
+  }
 }

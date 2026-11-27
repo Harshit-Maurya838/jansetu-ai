@@ -216,8 +216,18 @@ AI_SERVICE_API_KEY=dev-key uvicorn app.main:app --reload --port 8000
 pytest && ruff check .
 ```
 
-**Mobile app** (Android). `mobile/` is a bare React Native project with Expo modules. It runs as an Expo **development build**,
-not in Expo Go: op-sqlite (SQLCipher) and react-native-keychain are native modules Expo Go does not contain.
+**Mobile app** (Android). `mobile/` is a bare React Native project with Expo modules. It runs in **Expo Go** (SDK 58)
+or as an Expo development build.
+
+Quickest: install Expo Go on the phone, put the laptop's LAN IP in `mobile/.env` (Wi-Fi option below), then:
+
+```bash
+cd mobile && npm install && cp .env.example .env
+npm run start:go         # expo start --go; scan the QR code with Expo Go
+```
+
+The encrypted local DB (op-sqlite/SQLCipher, `src/db`) is not in Expo Go. Nothing imports it yet; once offline sync uses it,
+switch to the development build below.
 
 ```bash
 cd mobile

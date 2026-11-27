@@ -1,5 +1,5 @@
 import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
-import { store } from '../jest/keychainMock';
+import { store } from '../jest/secureStoreMock';
 import { ApiError, api, http, refreshHttp } from '../src/services/api/client';
 import { loadSession, saveSession } from '../src/services/auth/secureStore';
 import { useAuthStore, type SessionUser } from '../src/store/authStore';

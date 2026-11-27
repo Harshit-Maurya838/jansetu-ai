@@ -1,9 +1,9 @@
-import * as Keychain from 'react-native-keychain';
+import * as SecureStore from 'expo-secure-store';
 import type { SessionUser } from '../../store/authStore';
 import { sha256Hex } from '../../utils/sha256';
 import { uuidv4 } from '../../utils/uuid';
 
-/** Everything secret lives in the Android Keystore / iOS Keychain via react-native-keychain. Never AsyncStorage. */
+/** Everything secret lives in the Android Keystore / iOS Keychain via expo-secure-store (works in Expo Go). Never AsyncStorage. */
 const SESSION = 'in.jansetu.session';
 const DEVICE = 'in.jansetu.device';
 const PIN = 'in.jansetu.pin';
@@ -21,12 +21,12 @@ export interface StoredSession {
 }
 
 async function read<T>(service: string): Promise<T | null> {
-  const creds = await Keychain.getGenericPassword({ service });
-  return creds ? (JSON.parse(creds.password) as T) : null;
+  const raw = await SecureStore.getItemAsync(service);
+  return raw ? (JSON.parse(raw) as T) : null;
 }
 
 const write = (service: string, value: unknown) =>
-  Keychain.setGenericPassword('jansetu', JSON.stringify(value), { service });
+  SecureStore.setItemAsync(service, JSON.stringify(value));
 
 // ---- session -----------------------------------------------------------------------------------
 
@@ -53,8 +53,8 @@ export async function saveUser(user: SessionUser): Promise<void> {
 /** Removes tokens, profile and PIN. The device id and language stay. */
 export async function wipeSession(): Promise<void> {
   cached = null;
-  await Keychain.resetGenericPassword({ service: SESSION });
-  await Keychain.resetGenericPassword({ service: PIN });
+  await SecureStore.deleteItemAsync(SESSION);
+  await SecureStore.deleteItemAsync(PIN);
 }
 
 // ---- device id ---------------------------------------------------------------------------------
