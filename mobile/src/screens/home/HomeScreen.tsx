@@ -1,11 +1,13 @@
 import React from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { colors, pillars, radius } from '../../components/theme';
+import { BigButton } from '../../components/ui';
 import { visibleModules, type ModuleKey } from '../../constants/roles';
 import { useOnline } from '../../hooks/useOnline';
 import type { AppStackParamList } from '../../navigation/types';
+import { logout } from '../../services/auth/authApi';
 import { useAuthStore } from '../../store/authStore';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'Home'>;
@@ -37,6 +39,11 @@ export default function HomeScreen({ navigation }: Props) {
   const modules = visibleModules(user.permissions);
   const hasSos = modules[0] === 'sos';
   const open = (module: ModuleKey) => navigation.navigate('Module', { module });
+  const confirmLogout = () =>
+    Alert.alert(t('common.logout'), t('home.logoutConfirm'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.logout'), style: 'destructive', onPress: logout },
+    ]);
   const today = new Date().toLocaleDateString(i18n.language === 'hi' ? 'hi-IN' : 'en-IN', {
     weekday: 'long',
     day: 'numeric',
@@ -73,6 +80,11 @@ export default function HomeScreen({ navigation }: Props) {
             </Pressable>
           )}
         </>
+      }
+      ListFooterComponent={
+        <View style={styles.footer}>
+          <BigButton title={t('common.logout')} variant="secondary" onPress={confirmLogout} />
+        </View>
       }
       renderItem={({ item }) => {
         const p = pillars[LOOK[item].pillar];
@@ -147,6 +159,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
     elevation: 1,
   },
+  footer: { margin: 8, marginTop: 16 },
   pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
   iconWrap: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   icon: { fontSize: 30 },

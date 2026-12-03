@@ -18,7 +18,7 @@ import ModulePlaceholderScreen from '../screens/home/ModulePlaceholderScreen';
 import ChangePasswordScreen from '../screens/profile/ChangePasswordScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
 import SessionsScreen from '../screens/profile/SessionsScreen';
-import { bootstrap } from '../services/auth/authApi';
+import { bootstrap, chooseLanguage, updateProfile } from '../services/auth/authApi';
 import { useAuthStore } from '../store/authStore';
 import type { AppStackParamList, AuthStackParamList } from './types';
 
@@ -28,6 +28,7 @@ const Gate = createNativeStackNavigator();
 
 /** Shared header look: ivory bar, teal title, no divider line. */
 const header = {
+  headerRight: LanguageButton,
   headerStyle: { backgroundColor: colors.background },
   headerTintColor: colors.primaryDark,
   headerTitleStyle: { fontWeight: '800' as const, fontSize: 20 },
@@ -70,6 +71,36 @@ function AuthScreens() {
   );
 }
 
+/** Header toggle, labelled with the language it switches TO, written in that language. */
+function LanguageButton() {
+  const { i18n } = useTranslation();
+  const signedIn = useAuthStore(s => s.status === 'signedIn');
+  const next = i18n.language === 'hi' ? 'en' : 'hi';
+  const toggle = async () => {
+    await chooseLanguage(next);
+    // Best effort: also save to the profile; offline it stays a phone-only choice.
+    if (signedIn) updateProfile({ preferredLanguage: next }).catch(() => {});
+  };
+  return (
+    <Pressable
+      onPress={toggle}
+      accessibilityRole="button"
+      accessibilityLabel={next === 'hi' ? 'हिन्दी में बदलें' : 'Switch to English'}
+      style={styles.headerButton}>
+      <Text style={styles.headerButtonText}>{next === 'hi' ? 'अ हिन्दी' : 'A English'}</Text>
+    </Pressable>
+  );
+}
+
+function HomeHeaderRight() {
+  return (
+    <View style={styles.headerRow}>
+      <LanguageButton />
+      <ProfileButton />
+    </View>
+  );
+}
+
 function ProfileButton() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
@@ -87,7 +118,7 @@ function AppScreens() {
       <AppStack.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: t('appName'), headerRight: ProfileButton }}
+        options={{ title: t('appName'), headerRight: HomeHeaderRight }}
       />
       <AppStack.Screen
         name="Module"
@@ -137,5 +168,6 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: colors.primarySoft,
   },
+  headerRow: { flexDirection: 'row', gap: 8 },
   headerButtonText: { color: colors.primary, fontSize: 16, fontWeight: '700' },
 });
