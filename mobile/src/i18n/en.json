@@ -17,6 +17,7 @@
     "activate": "Staff: activate your account"
   },
   "home": {
+    "online": "Online",
     "greeting": "Namaste, {{name}}",
     "offline": "You are offline. Your work is saved on this phone.",
     "pendingSync": "{{count}} records waiting to sync"

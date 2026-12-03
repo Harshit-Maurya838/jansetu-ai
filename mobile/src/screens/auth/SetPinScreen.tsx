@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BigButton, CodeInput, Message, Screen, Title } from '../../components/ui';
+import { BigButton, BrandMark, CodeInput, Message, Screen, Title } from '../../components/ui';
 import { createPin } from '../../services/auth/authApi';
 
 /** After the first successful login: a 4-digit PIN that unlocks the app (also offline) on shared phones. */
@@ -28,6 +28,7 @@ export default function SetPinScreen() {
 
   return (
     <Screen>
+      <BrandMark size={72} />
       <Title>{t('pin.setTitle')}</Title>
       <Message tone="info" text={t(step === 'enter' ? 'pin.setIntro' : 'pin.confirmIntro')} />
       {step === 'enter' ? (

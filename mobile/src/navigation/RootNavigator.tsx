@@ -26,6 +26,15 @@ const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 const AppStack = createNativeStackNavigator<AppStackParamList>();
 const Gate = createNativeStackNavigator();
 
+/** Shared header look: ivory bar, teal title, no divider line. */
+const header = {
+  headerStyle: { backgroundColor: colors.background },
+  headerTintColor: colors.primaryDark,
+  headerTitleStyle: { fontWeight: '800' as const, fontSize: 20 },
+  headerShadowVisible: false,
+  contentStyle: { backgroundColor: colors.background },
+};
+
 const AUTO_LOCK_MS = 5 * 60 * 1000;
 
 /** Locks the app after 5 min in the background (shared phones). */
@@ -49,7 +58,7 @@ function AuthScreens() {
   const { t } = useTranslation();
   const languageChosen = useAuthStore(s => s.languageChosen);
   return (
-    <AuthStack.Navigator initialRouteName={languageChosen ? 'Login' : 'Welcome'}>
+    <AuthStack.Navigator initialRouteName={languageChosen ? 'Login' : 'Welcome'} screenOptions={header}>
       <AuthStack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
       <AuthStack.Screen name="Login" component={LoginScreen} options={{ title: t('appName') }} />
       <AuthStack.Screen name="SignUp" component={SignUpScreen} options={{ title: t('signUp.title') }} />
@@ -74,7 +83,7 @@ function ProfileButton() {
 function AppScreens() {
   const { t } = useTranslation();
   return (
-    <AppStack.Navigator>
+    <AppStack.Navigator screenOptions={header}>
       <AppStack.Screen
         name="Home"
         component={HomeScreen}
@@ -109,7 +118,7 @@ export default function RootNavigator() {
   }
   return (
     <NavigationContainer>
-      <Gate.Navigator screenOptions={{ headerShown: false }}>
+      <Gate.Navigator screenOptions={{ ...header, headerShown: false }}>
         {status === 'signedOut' && <Gate.Screen name="Auth" component={AuthScreens} />}
         {status === 'needsPin' && <Gate.Screen name="SetPin" component={SetPinScreen} options={{ headerShown: true, title: t('appName') }} />}
         {status === 'locked' && <Gate.Screen name="Unlock" component={PinUnlockScreen} options={{ headerShown: true, title: t('appName') }} />}
@@ -121,6 +130,12 @@ export default function RootNavigator() {
 
 const styles = StyleSheet.create({
   splash: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
-  headerButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 8 },
-  headerButtonText: { color: colors.primary, fontSize: 17, fontWeight: '600' },
+  headerButton: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+    borderRadius: 999,
+    backgroundColor: colors.primarySoft,
+  },
+  headerButtonText: { color: colors.primary, fontSize: 16, fontWeight: '700' },
 });

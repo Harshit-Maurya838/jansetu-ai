@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BigButton, CodeInput, LinkButton, Message, Screen, Title } from '../../components/ui';
+import { BigButton, BrandMark, CodeInput, LinkButton, Message, Screen, Title } from '../../components/ui';
 import { endLocalSession } from '../../services/api/client';
 import { syncProfile } from '../../services/auth/authApi';
 import { checkPin } from '../../services/auth/secureStore';
@@ -32,6 +32,7 @@ export default function PinUnlockScreen() {
 
   return (
     <Screen>
+      <BrandMark size={72} />
       <Title>{t('pin.unlockTitle', { name: user?.fullName ?? '' })}</Title>
       <CodeInput value={pin} onChange={setPin} length={4} secure label={t('pin.label')} />
       <Message text={error} />

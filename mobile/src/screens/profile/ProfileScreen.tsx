@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { BigButton, Field, Message, Screen, Tabs } from '../../components/ui';
-import { colors } from '../../components/theme';
+import { colors, radius } from '../../components/theme';
 import { useSubmit } from '../../hooks/useSubmit';
 import type { AppStackParamList } from '../../navigation/types';
 import { logout, logoutAll, updateProfile } from '../../services/auth/authApi';
@@ -73,9 +73,16 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: 8, padding: 12, marginBottom: 16 },
-  row: { paddingVertical: 6 },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    padding: 16,
+    marginBottom: 20,
+    borderLeftWidth: 5,
+    borderLeftColor: colors.accent,
+  },
+  row: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f0ebe1' },
   rowLabel: { fontSize: 14, color: colors.muted },
-  rowValue: { fontSize: 18, color: colors.text },
-  section: { fontSize: 18, marginBottom: 6, color: colors.text },
+  rowValue: { fontSize: 18, fontWeight: '600', color: colors.text },
+  section: { fontSize: 17, fontWeight: '600', marginBottom: 6, color: colors.text },
 });

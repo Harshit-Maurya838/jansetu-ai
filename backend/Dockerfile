@@ -1,9 +1,10 @@
+# syntax=docker/dockerfile:1
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /src
 COPY pom.xml .
-RUN mvn -q -B dependency:go-offline
 COPY src ./src
-RUN mvn -q -B package -DskipTests
+# Cache mount keeps ~/.m2 across builds, even cancelled ones and pom.xml edits, so dependencies download once.
+RUN --mount=type=cache,target=/root/.m2 mvn -B package -DskipTests
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app

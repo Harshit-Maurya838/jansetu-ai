@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { BigButton, Field, LinkButton, Message, OfflineNotice, Screen, Tabs, Title } from '../../components/ui';
+import { BigButton, BrandMark, Field, LinkButton, Message, OfflineNotice, Screen, Tabs, Title } from '../../components/ui';
 import { useSubmit } from '../../hooks/useSubmit';
 import type { AuthStackParamList } from '../../navigation/types';
 import { login, requestLoginOtp } from '../../services/auth/authApi';
@@ -35,6 +35,7 @@ export default function LoginScreen({ navigation, route }: Props) {
 
   return (
     <Screen>
+      <BrandMark size={72} />
       <Title>{t('login.title')}</Title>
       <OfflineNotice />
       {route.params?.notice === 'passwordReset' && <Message tone="success" text={t('reset.done')} />}
